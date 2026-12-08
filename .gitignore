@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+secrets.env
+*.log
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Working notes, not part of the project.
+SPEC-PUBBLICO.md
+RAPPORTO-PUBBLICO.md

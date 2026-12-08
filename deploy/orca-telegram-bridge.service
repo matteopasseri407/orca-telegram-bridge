@@ -1,0 +1,22 @@
+[Unit]
+Description=Telegram bridge for an Orca bot (long polling only, no listening port)
+StartLimitIntervalSec=600
+StartLimitBurst=20
+
+[Service]
+Type=simple
+WorkingDirectory=%h/orca-telegram-bridge
+Environment=PATH=%h/.config/orca/cli/bin:%h/.local/bin:/usr/bin:/bin
+Environment=PYTHONDONTWRITEBYTECODE=1
+# The bridge reads its own configuration, token included: no EnvironmentFile.
+# Set the required bot name in ~/.config/orca-telegram-bridge/config.env.
+ExecStart=/usr/bin/python3 -m orca_telegram_bridge
+Restart=on-failure
+RestartSec=15
+# 78 = another bridge instance is already running: restarting would not help.
+RestartPreventExitStatus=78
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
