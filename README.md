@@ -38,6 +38,10 @@ directory only if you edit `WorkingDirectory` in `deploy/orca-telegram-bridge.se
 git clone https://github.com/matteopasseri407/orca-telegram-bridge.git ~/orca-telegram-bridge
 cd ~/orca-telegram-bridge
 
+# Required: add the checkout to Orca as a project. The bridge opens its mailbox
+# terminal there; without it Orca answers selector_not_found.
+orca repo add --path ~/orca-telegram-bridge --kind git
+
 # Optional: check that the tests pass.
 python3 -m unittest discover -s tests
 

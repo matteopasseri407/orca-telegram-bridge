@@ -38,6 +38,10 @@ cambia `WorkingDirectory` in `deploy/orca-telegram-bridge.service`.
 git clone https://github.com/matteopasseri407/orca-telegram-bridge.git ~/orca-telegram-bridge
 cd ~/orca-telegram-bridge
 
+# Obbligatorio: aggiungi la cartella a Orca come progetto. Il ponte apre lì il suo
+# terminale casella; senza, Orca risponde selector_not_found.
+orca repo add --path ~/orca-telegram-bridge --kind git
+
 # Facoltativo: controlla che i test passino.
 python3 -m unittest discover -s tests
 
